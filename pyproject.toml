@@ -1,0 +1,47 @@
+[project]
+name = "adp-employment-tracker"
+version = "0.1.0"
+description = "CLI and Web UI to track and forecast the ADP National Employment Report"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Scraping & Requests
+    "selenium>=4.18.0",
+    "webdriver-manager>=4.0.0",
+    "requests>=2.31.0",
+
+    # Data Processing
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+
+    # Modeling & Explanation
+    "scikit-learn>=1.4.0",
+    "xgboost>=2.0.0",
+    "catboost>=1.2.0",
+    "shap>=0.45.0",
+    "numba>=0.59.0",
+
+    # Experiment Tracking
+    "mlflow>=2.11.0",
+
+    # UI & CLI
+    "streamlit>=1.32.0",
+    "rich>=13.7.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.1.0",
+    "pytest-mock>=3.12.0",
+    "ruff>=0.3.0" # Great for fast linting/formatting
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[project.scripts]
+adp-tracker = "cli:main" # This will allow you to run the CLI directly once installed
